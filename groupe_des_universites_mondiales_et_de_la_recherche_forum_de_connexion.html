@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groupe des Universites Mondiales et de la Recherche forum de connexion</title>
+  <!-- Load Tailwind CSS for responsive layout and modern styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            institutional: {
+              900: '#0f2342',
+              800: '#16325c',
+              700: '#1e4278',
+              100: '#e8effa',
+              50: '#f4f7fb',
+            },
+            gold: {
+              600: '#b48327',
+              500: '#d49b2a',
+              100: '#fef6e4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 font-sans antialiased selection:bg-institutional-800 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- LOCK SCREEN SECTION                                                   -->
+  <!-- ===================================================================== -->
+  <section id="lockScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-gradient-to-br from-institutional-900 via-institutional-800 to-slate-900">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden">
+      <!-- Top institutional accent bar -->
+      <div class="h-2 w-full bg-gradient-to-r from-institutional-800 via-gold-500 to-institutional-700"></div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Crest & French Title in Standard Latin Script -->
+        <div class="text-center mb-7">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-institutional-50 border border-institutional-100 text-institutional-800 mb-4 shadow-sm">
+            <!-- Academic Emblem SVG -->
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.25c0 1.657 2.686 3 6 3s6-1.343 6-3V10.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5v6" />
+            </svg>
+          </div>
+
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold-600 mb-2">
+            Restricted Academic Access
+          </p>
+
+          <h1 class="text-lg sm:text-xl font-bold text-institutional-900 leading-snug">
+            Groupe des Universites Mondiales et de la Recherche forum de connexion
+          </h1>
+
+          <p class="mt-2 text-sm text-slate-500">
+            Please sign in with your assigned credentials to access your candidate profile and form.
+          </p>
+        </div>
+
+        <!-- Error Alert Box (Hidden by default) -->
+        <div id="loginError" role="alert" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.02 13.9A2 2 0 004 20.75h16a2 2 0 001.73-2.99l-8.02-13.9a2 2 0 00-3.42 0z" />
+          </svg>
+          <span id="loginErrorText">Invalid username or password. Please verify your credentials and try again.</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div>
+            <label for="usernameInput" class="block text-sm font-medium text-slate-700 mb-1.5">
+              Username
+            </label>
+            <input
+              type="text"
+              id="usernameInput"
+              name="username"
+              autocomplete="username"
+              placeholder="Enter username"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+            />
+          </div>
+
+          <div>
+            <label for="passwordInput" class="block text-sm font-medium text-slate-700 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="passwordInput"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Enter password"
+                required
+                class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                aria-label="Show or hide password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 focus:outline-none rounded-r-xl"
+              >
+                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 py-3 px-4 rounded-xl bg-institutional-800 hover:bg-institutional-900 active:scale-[0.99] text-white font-semibold text-sm tracking-wide shadow-md hover:shadow-lg transition duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-institutional-800"
+          >
+            Login to Portal
+          </button>
+        </form>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 text-center text-xs text-slate-500">
+        Groupe des Universites Mondiales et de la Recherche forum de connexion
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION SECTION (HIDDEN UNTIL AUTHENTICATED)                -->
+  <!-- ===================================================================== -->
+  <main id="mainPortal" class="hidden min-h-screen py-6 px-4 sm:py-10 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto space-y-6">
+
+      <!-- Top Header Bar -->
+      <header class="bg-institutional-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-gold-500 mb-1">
+            Candidate Dossier &amp; Application Form
+          </p>
+          <h2 class="text-lg sm:text-xl font-bold leading-snug">
+            Groupe des Universites Mondiales et de la Recherche forum de connexion
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          id="logoutBtn"
+          class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/15 transition focus:outline-none focus:ring-2 focus:ring-gold-500"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Lock Screen
+        </button>
+      </header>
+
+      <!-- Candidate Summary Card -->
+      <section aria-labelledby="profileHeading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+          <h3 id="profileHeading" class="text-base sm:text-lg font-bold text-institutional-900">
+            Applicant Profile Summary
+          </h3>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Membership fees: unpaid
+          </span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Name</dt>
+            <dd class="mt-1 text-base font-bold text-slate-900">Ranjit Biswas</dd>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Country</dt>
+            <dd class="mt-1 text-base font-bold text-slate-900">India</dd>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-slate-500">Applied for</dt>
+            <dd class="mt-1 text-base font-bold text-institutional-800">Fellow, Deputy Assistant</dd>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-amber-800">Membership fees</dt>
+            <dd class="mt-1 text-base font-bold text-red-700">unpaid</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Interactive Form Card -->
+      <section aria-labelledby="formHeading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+        <div class="mb-6">
+          <h3 id="formHeading" class="text-lg sm:text-xl font-bold text-institutional-900">
+            Candidate Details Form
+          </h3>
+          <p class="mt-1.5 text-sm sm:text-base font-medium text-institutional-700 bg-institutional-50 border border-institutional-100 rounded-xl px-4 py-2.5">
+            Please fill in the form below.
+          </p>
+        </div>
+
+        <!-- Form Validation Alert (Hidden by default) -->
+        <div id="formError" role="alert" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-8.02 13.9A2 2 0 004 20.75h16a2 2 0 001.73-2.99l-8.02-13.9a2 2 0 00-3.42 0z" />
+          </svg>
+          <span id="formErrorText">Please complete all required fields accurately before submitting.</span>
+        </div>
+
+        <form id="applicationForm" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Date of Birth -->
+            <div>
+              <label for="dob" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Date of Birth <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                placeholder="Please fill in the form below."
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+              />
+            </div>
+
+            <!-- Qualification -->
+            <div>
+              <label for="qualification" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Qualification <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="qualification"
+                name="qualification"
+                placeholder="Please fill in the form below."
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+              />
+            </div>
+          </div>
+
+          <!-- Full Address -->
+          <div>
+            <label for="fullAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Full Address <span class="text-red-600">*</span>
+            </label>
+            <textarea
+              id="fullAddress"
+              name="fullAddress"
+              rows="3"
+              placeholder="Please fill in the form below."
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+            ></textarea>
+          </div>
+
+          <!-- Current Occupation -->
+          <div>
+            <label for="occupation" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Current Occupation <span class="text-red-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="occupation"
+              name="occupation"
+              placeholder="Please fill in the form below."
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Marital Status: Married or Unmarried -->
+            <fieldset class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+              <legend class="text-sm font-semibold text-slate-700 px-1">
+                Married or Unmarried <span class="text-red-600">*</span>
+              </legend>
+              <div class="mt-2 flex flex-wrap gap-4">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="radio"
+                    name="maritalStatus"
+                    value="Married"
+                    required
+                    class="w-4 h-4 text-institutional-800 border-slate-300 focus:ring-institutional-700"
+                  />
+                  <span class="text-sm font-medium text-slate-800">Married</span>
+                </label>
+
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="radio"
+                    name="maritalStatus"
+                    value="Unmarried"
+                    required
+                    class="w-4 h-4 text-institutional-800 border-slate-300 focus:ring-institutional-700"
+                  />
+                  <span class="text-sm font-medium text-slate-800">Unmarried</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Willing to Travel Abroad: Yes or No -->
+            <fieldset class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+              <legend class="text-sm font-semibold text-slate-700 px-1">
+                Willing to travel abroad <span class="text-red-600">*</span>
+              </legend>
+              <div class="mt-2 flex flex-wrap gap-4">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="radio"
+                    name="travelAbroad"
+                    value="Yes"
+                    required
+                    class="w-4 h-4 text-institutional-800 border-slate-300 focus:ring-institutional-700"
+                  />
+                  <span class="text-sm font-medium text-slate-800">Yes</span>
+                </label>
+
+                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="radio"
+                    name="travelAbroad"
+                    value="No"
+                    required
+                    class="w-4 h-4 text-institutional-800 border-slate-300 focus:ring-institutional-700"
+                  />
+                  <span class="text-sm font-medium text-slate-800">No</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Signature (Initials Only) -->
+          <div class="p-4 sm:p-5 rounded-xl border border-institutional-100 bg-institutional-50/50">
+            <label for="initialsSignature" class="block text-sm font-semibold text-institutional-900 mb-1">
+              Signature — please give your signature as initials <span class="text-red-600">*</span>
+            </label>
+            <p class="text-xs text-slate-600 mb-2.5">
+              Please give your signature as initials (e.g., <span class="font-mono font-semibold text-slate-800">R.B.</span> or <span class="font-mono font-semibold text-slate-800">RB</span> — initials only, maximum 10 characters).
+            </p>
+            <input
+              type="text"
+              id="initialsSignature"
+              name="initialsSignature"
+              maxlength="10"
+              placeholder="e.g., R.B."
+              autocomplete="off"
+              required
+              class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold tracking-widest uppercase placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-institutional-700 focus:border-institutional-700 transition"
+            />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <span class="text-xs text-slate-500">
+              All fields marked with <span class="text-red-600 font-semibold">*</span> are required.
+            </span>
+            <button
+              type="submit"
+              id="submitBtn"
+              class="w-full sm:w-auto px-7 py-3 rounded-xl bg-institutional-800 hover:bg-institutional-900 active:scale-[0.99] text-white font-semibold text-sm tracking-wide shadow-md hover:shadow-lg transition duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-institutional-800"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+
+        <!-- Post-Submit Confirmation Message Box (Hidden until valid submission) -->
+        <div id="confirmationBox" role="status" aria-live="polite" class="hidden mt-8 rounded-2xl border-2 border-emerald-300 bg-emerald-50/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-lg font-bold text-emerald-950">
+                Form successfully submitted.
+              </p>
+              <p id="timestampDisplay" class="mt-1 text-sm font-semibold text-emerald-800 break-words"></p>
+
+              <!-- Summary of Submitted Form Data -->
+              <div id="submittedSummary" class="mt-4 pt-4 border-t border-emerald-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-emerald-950"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Application Controller
+     * Handles lock screen authentication, visibility toggles, initials sanitization/validation,
+     * form submission, and live date/time stamping.
+     */
+    (function () {
+      const VALID_USERNAME = 'Ranjit111';
+      const VALID_PASSWORD = 'ROTIATM6824';
+
+      // DOM References - Lock Screen
+      const lockScreen = document.getElementById('lockScreen');
+      const mainPortal = document.getElementById('mainPortal');
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const loginError = document.getElementById('loginError');
+      const loginErrorText = document.getElementById('loginErrorText');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      // DOM References - Candidate Form & Confirmation
+      const applicationForm = document.getElementById('applicationForm');
+      const dobInput = document.getElementById('dob');
+      const qualificationInput = document.getElementById('qualification');
+      const fullAddressInput = document.getElementById('fullAddress');
+      const occupationInput = document.getElementById('occupation');
+      const initialsInput = document.getElementById('initialsSignature');
+      const formError = document.getElementById('formError');
+      const formErrorText = document.getElementById('formErrorText');
+      const confirmationBox = document.getElementById('confirmationBox');
+      const timestampDisplay = document.getElementById('timestampDisplay');
+      const submittedSummary = document.getElementById('submittedSummary');
+
+      /**
+       * Helper to safely escape HTML when rendering dynamic values
+       */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /**
+       * Show lock error message
+       */
+      function showLoginError(message) {
+        loginErrorText.textContent = message;
+        loginError.classList.remove('hidden');
+      }
+
+      /**
+       * Hide lock error message
+       */
+      function hideLoginError() {
+        loginError.classList.add('hidden');
+      }
+
+      /**
+       * Show form validation error message
+       */
+      function showFormError(message) {
+        formErrorText.textContent = message;
+        formError.classList.remove('hidden');
+        formError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      /**
+       * Hide form validation error message
+       */
+      function hideFormError() {
+        formError.classList.add('hidden');
+      }
+
+      /**
+       * Toggle password field visibility
+       */
+      togglePasswordBtn.addEventListener('click', function () {
+        try {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        } catch (err) {
+          console.error('Error toggling password visibility:', err);
+        }
+      });
+
+      /**
+       * Handle Lock Screen Login Submission
+       */
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideLoginError();
+
+        try {
+          const enteredUsername = usernameInput.value.trim();
+          const enteredPassword = passwordInput.value;
+
+          if (!enteredUsername || !enteredPassword) {
+            showLoginError('Please enter both username and password.');
+            return;
+          }
+
+          if (enteredUsername === VALID_USERNAME && enteredPassword === VALID_PASSWORD) {
+            lockScreen.classList.add('hidden');
+            mainPortal.classList.remove('hidden');
+            passwordInput.value = '';
+            dobInput.focus();
+          } else {
+            showLoginError('Invalid username or password. Access denied.');
+          }
+        } catch (err) {
+          showLoginError('An unexpected error occurred during login.');
+          console.error(err);
+        }
+      });
+
+      /**
+       * Handle Lock Screen Return / Logout
+       */
+      logoutBtn.addEventListener('click', function () {
+        try {
+          mainPortal.classList.add('hidden');
+          lockScreen.classList.remove('hidden');
+          usernameInput.value = '';
+          passwordInput.value = '';
+          hideLoginError();
+          usernameInput.focus();
+        } catch (err) {
+          console.error('Error returning to lock screen:', err);
+        }
+      });
+
+      /**
+       * Restrict Initials Signature Input to Initials Only (Latin letters, dots, spaces)
+       * Automatically uppercases letters and strips disallowed characters/digits.
+       */
+      initialsInput.addEventListener('input', function () {
+        try {
+          let cleaned = initialsInput.value
+            .replace(/[^A-Za-z.\s]/g, '')
+            .toUpperCase();
+
+          // Prevent consecutive dots or leading dots
+          cleaned = cleaned.replace(/\.{2,}/g, '.');
+          if (initialsInput.value !== cleaned) {
+            initialsInput.value = cleaned;
+          }
+        } catch (err) {
+          console.error('Error formatting initials input:', err);
+        }
+      });
+
+      /**
+       * Validate that a value looks like initials (e.g., "R.B.", "RB", "R. B.")
+       * rather than a full word/name.
+       */
+      function isValidInitials(rawValue) {
+        const trimmed = rawValue.trim();
+        if (!trimmed || trimmed.length > 10) return false;
+
+        // Allowed characters: uppercase letters, dots, and spaces
+        if (!/^[A-Z.\s]+$/.test(trimmed)) return false;
+
+        // Extract individual letter tokens or dotted initials
+        const tokens = trimmed.split(/[\s.]+/).filter(Boolean);
+        if (tokens.length === 0 || tokens.length > 5) return false;
+
+        // Every token must be a single letter (an initial)
+        return tokens.every(function (token) {
+          return /^[A-Z]$/.test(token);
+        });
+      }
+
+      /**
+       * Format current date and time stamp at submission
+       */
+      function formatCurrentDateTimeStamp(dateObj) {
+        const dateFormatted = dateObj.toLocaleDateString(undefined, {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+
+        const timeFormatted = dateObj.toLocaleTimeString(undefined, {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+          timeZoneName: 'short'
+        });
+
+        return `Date: ${dateFormatted} | Time Stamp: ${timeFormatted} (${dateObj.toISOString()})`;
+      }
+
+      /**
+       * Handle Candidate Form Submission
+       */
+      applicationForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        hideFormError();
+
+        try {
+          const dobValue = dobInput.value.trim();
+          const qualificationValue = qualificationInput.value.trim();
+          const fullAddressValue = fullAddressInput.value.trim();
+          const occupationValue = occupationInput.value.trim();
+          const maritalRadio = document.querySelector('input[name="maritalStatus"]:checked');
+          const travelRadio = document.querySelector('input[name="travelAbroad"]:checked');
+          const initialsValue = initialsInput.value.trim().toUpperCase();
+
+          if (!dobValue) {
+            showFormError('Please enter your Date of Birth.');
+            dobInput.focus();
+            return;
+          }
+
+          if (!qualificationValue) {
+            showFormError('Please enter your Qualification.');
+            qualificationInput.focus();
+            return;
+          }
+
+          if (!fullAddressValue) {
+            showFormError('Please enter your Full Address.');
+            fullAddressInput.focus();
+            return;
+          }
+
+          if (!occupationValue) {
+            showFormError('Please enter your Current Occupation.');
+            occupationInput.focus();
+            return;
+          }
+
+          if (!maritalRadio) {
+            showFormError('Please select whether you are Married or Unmarried.');
+            return;
+          }
+
+          if (!travelRadio) {
+            showFormError('Please select Yes or No for willing to travel abroad.');
+            return;
+          }
+
+          if (!isValidInitials(initialsValue)) {
+            showFormError('Please give your signature as initials only (for example: R.B. or RB).');
+            initialsInput.focus();
+            return;
+          }
+
+          // Capture exact current date and time stamp at submission
+          const now = new Date();
+          timestampDisplay.textContent = formatCurrentDateTimeStamp(now);
+
+          // Render summary of submitted fields
+          const summaryItems = [
+            { label: 'Candidate Name', value: 'Ranjit Biswas' },
+            { label: 'Country', value: 'India' },
+            { label: 'Applied For', value: 'Fellow, Deputy Assistant' },
+            { label: 'Membership Fees', value: 'unpaid' },
+            { label: 'Date of Birth', value: dobValue },
+            { label: 'Qualification', value: qualificationValue },
+            { label: 'Current Occupation', value: occupationValue },
+            { label: 'Marital Status', value: maritalRadio.value },
+            { label: 'Willing to Travel Abroad', value: travelRadio.value },
+            { label: 'Signature (Initials)', value: initialsValue },
+            { label: 'Full Address', value: fullAddressValue }
+          ];
+
+          submittedSummary.innerHTML = summaryItems
+            .map(function (item) {
+              const spanClass = item.label === 'Full Address' ? 'sm:col-span-2' : '';
+              return `
+                <div class="${spanClass} bg-white/80 rounded-lg px-3 py-2 border border-emerald-200/70">
+                  <span class="font-semibold text-emerald-900">${escapeHtml(item.label)}:</span>
+                  <span class="ml-1 text-slate-800">${escapeHtml(item.value)}</span>
+                </div>
+              `;
+            })
+            .join('');
+
+          confirmationBox.classList.remove('hidden');
+          confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+          showFormError('Unable to process your submission. Please try again.');
+          console.error(err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
